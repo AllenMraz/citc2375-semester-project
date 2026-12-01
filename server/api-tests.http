@@ -1,0 +1,44 @@
+@baseUrl = http://localhost:3000/api/items
+@createdId = {{createItem.response.body.$.id}}
+
+### 1. GET all items (Expect: 200 OK + array of items)
+GET {{baseUrl}}
+
+### 2. Post a new item (Expect: 201 Created + object with unique ID)
+# @name createItem
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "title":"Test",
+    "image":"test",
+    "category":"Test",
+    "description":"Test",
+    "platform":["PC","PlayStation","Xbox","Nintendo"],
+    "favorite": false
+}
+
+### Capture the ID returned by the Post request above
+
+
+### 3. GET the newly created item by ID (Expect: 200 OK + object with unique ID)
+GET {{baseUrl}}/{{createdId}}
+
+### 4. PUT to update the item (Expect: 200 OK + updated item data)
+PUT {{baseUrl}}/{{createdId}}
+Content-Type: application/json
+
+{
+    "title":"Test",
+    "image":"test",
+    "category":"Test",
+    "description":"Test Modified via PUT request",
+    "platform":["PC","PlayStation","Xbox","Nintendo"],
+    "favorite": false
+}
+
+### 5. DELETE the item (Expect: 200 OK or 204 No Content)
+DELETE {{baseUrl}}/{{createdId}}
+
+### 6. GET a noneexistent item ID (Expect: 404 Not Found)
+GET {{baseUrl}}/noneexistent-id-99999

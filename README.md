@@ -49,3 +49,189 @@ Fully converted website to react. Both add and about are rebuilt using react. ad
 
 ## Project Progress Week 14
 Stoped reading form data.js deractily and used api.ts to load all of my items. incoperated type script into the project as well as some asincrinist functions.
+
+## Project Progress Week 15
+
+
+#Examples:
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 1197
+ETag: W/"4ad-CUAga17nU6NisPH4OYu8vfXQmL8"
+Date: Wed, 25 Nov 2026 19:50:31 GMT
+Connection: close
+GET-all
+[
+  {
+    "id": 1,
+    "title": "Dwarf Fortress",
+    "image": "../images/dwarf-fort.jpg",
+    "category": "Colony Management",
+    "description": "A simulation game about managing a dwarven colony.",
+    "platform": [
+      "PC"
+    ],
+    "favorite": false
+  },
+  {
+    "id": 2,
+    "title": "RimWorld",
+    "image": "../images/rimworld.jpg",
+    "category": "Colony Management",
+    "description": "A colony simulation game where you control a group of survivors.",
+    "platform": [
+      "PC"
+    ],
+    "favorite": false
+  },
+  {
+    "id": 3,
+    "title": "Slay the Spire 2",
+    "image": "../images/slay-spi2.jpg",
+    "category": "Roguelike",
+    "description": "A deck-building roguelike game.",
+    "platform": [
+      "PC"
+    ],
+    "favorite": false
+  },
+  {
+    "id": 4,
+    "title": "The Legend of Zelda: Breath of the Wild",
+    "image": "../images/Breath.jpg",
+    "category": "Action-Adventure",
+    "description": "An open-world action-adventure game.",
+    "platform": [
+      "Nintendo"
+    ],
+    "favorite": false
+  },
+  {
+    "id": 5,
+    "title": "The Witcher 3",
+    "image": "../images/Witcher3.jpg",
+    "category": "RPG",
+    "description": "A role-playing game set in a fantasy world.",
+    "platform": [
+      "PC",
+      "PlayStation",
+      "Xbox"
+    ],
+    "favorite": false
+  },
+  {
+    "id": 6,
+    "title": "Stardew Valley",
+    "image": "../images/stardew.jpg",
+    "category": "Farming",
+    "description": "A farming simulation game.",
+    "platform": [
+      "PC",
+      "PlayStation",
+      "Xbox",
+      "Nintendo"
+    ],
+    "favorite": false
+  }
+]
+POST
+HTTP/1.1 201 Created
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 144
+ETag: W/"90-OIIA+jGRRGDTJx34BqZy+DJGQEw"
+Date: Wed, 25 Nov 2026 19:52:06 GMT
+Connection: close
+
+{
+  "title": "Test",
+  "image": "test",
+  "category": "Test",
+  "description": "Test",
+  "platform": [
+    "PC",
+    "PlayStation",
+    "Xbox",
+    "Nintendo"
+  ],
+  "favorite": false,
+  "id": 7
+}
+
+GET
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 144
+ETag: W/"90-OIIA+jGRRGDTJx34BqZy+DJGQEw"
+Date: Wed, 25 Nov 2026 19:53:12 GMT
+Connection: close
+
+{
+  "title": "Test",
+  "image": "test",
+  "category": "Test",
+  "description": "Test",
+  "platform": [
+    "PC",
+    "PlayStation",
+    "Xbox",
+    "Nintendo"
+  ],
+  "favorite": false,
+  "id": 7
+}
+
+PUT
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 169
+ETag: W/"a9-/e3Y0ElGqf7P59YfcdxipyH6mVA"
+Date: Wed, 25 Nov 2026 19:53:58 GMT
+Connection: close
+
+{
+  "title": "Test",
+  "image": "test",
+  "category": "Test",
+  "description": "Test Modified via PUT request",
+  "platform": [
+    "PC",
+    "PlayStation",
+    "Xbox",
+    "Nintendo"
+  ],
+  "favorite": false,
+  "id": 7
+}
+
+DELETE
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 169
+ETag: W/"a9-/e3Y0ElGqf7P59YfcdxipyH6mVA"
+Date: Wed, 25 Nov 2026 19:54:51 GMT
+Connection: close
+
+{
+  "title": "Test",
+  "image": "test",
+  "category": "Test",
+  "description": "Test Modified via PUT request",
+  "platform": [
+    "PC",
+    "PlayStation",
+    "Xbox",
+    "Nintendo"
+  ],
+  "favorite": false,
+  "id": 7
+}
