@@ -4,8 +4,12 @@ export async function loadItems( setIsLoading: (loading: boolean) => void, setEr
     setIsLoading(true);
     setError(null);
 
+    const API_URL = (
+        import.meta.env.VITE_API_URL || "http://localhost:3000"
+        ).replace(/\/$/, "");
+
     try {
-        const response = await fetch("/data.json");
+        const response = await fetch(`${API_URL}/data.json`);
         if (!response.ok) {
             throw new Error(`Failed to load items: ${response.statusText}`);
         }

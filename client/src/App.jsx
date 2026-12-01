@@ -30,20 +30,26 @@ const [error, setError] = useState(null);
   });
 
     useEffect(() => {
-      let isMounted = true;
-
-      loadItems( setIsLoading, setError).then((data) => {
-        if (isMounted) {
+      const fetchItems = async () => {
+        try {
+          setIsLoading(true);
+          const response = await fetch('http://localhost:3000/api/items', {
+            headers: {
+              'Content-Type': 'application/json'
+            }
+          });
+          if (!response.ok) {
+            throw new Error(`Failed to load items: ${response.statusText}`);
+          }
+          const data = await response.json();
           setGameItems(data);
+        } catch (error) {
+          setError(error);
+        } finally {
           setIsLoading(false);
         }
-      }).catch(() => {
-        
-      });
-      return () => {
-        isMounted = false;
       };
-
+      fetchItems();
     }, []);
 
 

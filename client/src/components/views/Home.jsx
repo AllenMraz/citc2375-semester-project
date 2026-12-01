@@ -44,7 +44,7 @@ export default function Home({ selectedGenre, searchTerm, selectedPlatform, favo
     console.log(item);
     const genreMatch = selectedGenre === 'All' ? true : item.genre === selectedGenre;
     const platformMatch = selectedPlatform === 'All' ? true : item.platform.includes(selectedPlatform);
-    const searchMatch = item.name.toLowerCase().includes(searchTerm.toLowerCase());
+    const searchMatch = item.title.toLowerCase().includes(searchTerm.toLowerCase());
 
     return genreMatch && platformMatch && searchMatch;
   });

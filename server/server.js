@@ -22,7 +22,7 @@ const items = [
         "image": "../images/dwarf-fort.jpg", 
         "category": "Colony Management", 
         "description": "A simulation game about managing a dwarven colony.", 
-        "platform": ["PC"], 
+        "platforms": ["PC"], 
         "favorite": false 
     },
     {   
@@ -31,7 +31,7 @@ const items = [
         "image": "../images/rimworld.jpg", 
         "category": "Colony Management", 
         "description": "A colony simulation game where you control a group of survivors.", 
-        "platform": ["PC"], 
+        "platforms": ["PC"], 
         "favorite": false 
     },
     {   
@@ -40,7 +40,7 @@ const items = [
         "image": "../images/slay-spi2.jpg", 
         "category": "Roguelike", 
         "description": "A deck-building roguelike game.", 
-        "platform": ["PC"], 
+        "platforms": ["PC"], 
         "favorite": false 
     },
     {   
@@ -49,7 +49,7 @@ const items = [
         "image": "../images/Breath.jpg", 
         "category": "Action-Adventure", 
         "description": "An open-world action-adventure game.", 
-        "platform": ["Nintendo"], 
+        "platforms": ["Nintendo"], 
         "favorite": false 
     },
     {   
@@ -58,7 +58,7 @@ const items = [
         "image": "../images/Witcher3.jpg", 
         "category": "RPG", 
         "description": "A role-playing game set in a fantasy world.", 
-        "platform": ["PC", "PlayStation", "Xbox"], 
+        "platforms": ["PC", "PlayStation", "Xbox"], 
         "favorite": false 
     },
     {   
@@ -67,7 +67,7 @@ const items = [
         "image":"../images/stardew.jpg",
         "category":"Farming",
         "description":"A farming simulation game.",
-       "platform":["PC","PlayStation","Xbox","Nintendo"],
+       "platforms":["PC","PlayStation","Xbox","Nintendo"],
        "favorite": false
     }
 ];

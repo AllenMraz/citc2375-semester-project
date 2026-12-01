@@ -5,7 +5,20 @@ Game Collection
 
 - Github repository: https://github.com/AllenMraz/citc2375-semester-project
 - Live Site: https://citc2375-semester-amraz-project.onrender.com
-- Project Topic: this is an application that will log and keep track of games. They will be catogrized by genre of game
+- Description: this is an application that will log and keep track of games. They will be catogrized by genre of game
+- Technology: React, TypeScript, Bite, Dode.js, Express, CORS, GitHub, and Render
+- Local Setup: use Node.js in the terminal for server and type npm init -y, npm install express cors then npm start and for the front end in client type  npm install react-router then npm run dev
+- API Endpoints: See examples at the bottom
+ - GET /api/health
+ - GET /api/items
+ - GET /api/items/:id
+ - POST /api/items
+ - PUT /api/items
+ - DELETE /api/items/:id
+- Backend: https://citc2375-am-project-api.onrender.com
+- VITI_API_URL allows for front end to comunitcate with the backend
+- Known Limitation: sinse API uses in-memory storage all modifications will belost on reset of the server.  
+
 
 ## Planned Data Model
 
@@ -50,10 +63,14 @@ Fully converted website to react. Both add and about are rebuilt using react. ad
 ## Project Progress Week 14
 Stoped reading form data.js deractily and used api.ts to load all of my items. incoperated type script into the project as well as some asincrinist functions.
 
-## Project Progress Week 15
+## Project Progress Week 15/16
+Updated webapp to use a backend api server. The server now stores all of the game information in side of it and will keep it intill the serever is shut down.
 
+# Examples:
+- GET /api/health
+{"status":"OK"}
 
-#Examples:
+- GET /api/items
 HTTP/1.1 200 OK
 X-Powered-By: Express
 Access-Control-Allow-Origin: *
@@ -62,7 +79,6 @@ Content-Length: 1197
 ETag: W/"4ad-CUAga17nU6NisPH4OYu8vfXQmL8"
 Date: Wed, 25 Nov 2026 19:50:31 GMT
 Connection: close
-GET-all
 [
   {
     "id": 1,
@@ -136,7 +152,7 @@ GET-all
     "favorite": false
   }
 ]
-POST
+- POST /api/items 
 HTTP/1.1 201 Created
 X-Powered-By: Express
 Access-Control-Allow-Origin: *
@@ -161,7 +177,7 @@ Connection: close
   "id": 7
 }
 
-GET
+- GET /api/items/:id
 HTTP/1.1 200 OK
 X-Powered-By: Express
 Access-Control-Allow-Origin: *
@@ -186,7 +202,7 @@ Connection: close
   "id": 7
 }
 
-PUT
+- PUT /api/items
 HTTP/1.1 200 OK
 X-Powered-By: Express
 Access-Control-Allow-Origin: *
@@ -211,7 +227,7 @@ Connection: close
   "id": 7
 }
 
-DELETE
+- DELETE /api/items/:id
 HTTP/1.1 200 OK
 X-Powered-By: Express
 Access-Control-Allow-Origin: *

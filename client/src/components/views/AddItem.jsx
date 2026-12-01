@@ -14,24 +14,43 @@ export default function AddItem({ gameItems, setGameItems }) {
     const [xboxLink, setXboxLink] = useState('');
     const [playStationLink, setPlayStationLink] = useState('');
     const [switchLink, setSwitchLink] = useState('');
+    const [submitting, setSubmitting] = useState(false);
 
-    const handleSubmit = (event) => {
+   
+    const handleSubmit = async (event) => {
         event.preventDefault();
-        const newGame = {
-            id: gameItems.length + 1,
-            name: title,
-            image: image,
-            description: description,
-            genre: genre,
-            platform: platforms,
-            links: {
-                steam: steamLink,
-                xbox: xboxLink,
-                playStation: playStationLink,
-                switch: switchLink
-            }
-        };
-        setGameItems(prevGameItems => [...prevGameItems, newGame]);
+        if (!title || !image || !description || !genre || platforms.length === 0) {
+            return;
+        }
+
+        try {
+
+        const response = await fetch('http://localhost:3000/api/items', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                title,
+                image,
+                description,
+                genre,
+                platforms,
+                steamLink,
+                xboxLink,
+                playStationLink,
+                switchLink
+            })
+        });
+
+        if(!response.ok) {
+            console.error('Failed to add item:', response.statusText);
+            return;
+        }
+
+        const result = await response.json();
+
+        setGameItems(prevGameItems => [...prevGameItems, result]);
         console.log(gameItems);
         setTitle('');
         setImage('');
@@ -42,6 +61,11 @@ export default function AddItem({ gameItems, setGameItems }) {
         setXboxLink('');
         setPlayStationLink('');
         setSwitchLink('');
+        } catch (error) {
+            console.error('Error adding item:', error);
+        } finally {
+            setSubmitting(false);
+        }
     };
 
     return (
