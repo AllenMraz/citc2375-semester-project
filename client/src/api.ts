@@ -9,7 +9,7 @@ export async function loadItems( setIsLoading: (loading: boolean) => void, setEr
         ).replace(/\/$/, "");
 
     try {
-        const response = await fetch(`${API_URL}/data.json`);
+        const response = await fetch(`${API_URL}/api/items`);
         if (!response.ok) {
             throw new Error(`Failed to load items: ${response.statusText}`);
         }
