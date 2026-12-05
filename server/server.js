@@ -20,7 +20,7 @@ const items = [
         "id": 1, 
         "title": "Dwarf Fortress", 
         "image": "../images/dwarf-fort.jpg", 
-        "category": "Colony Management", 
+        "genre": "Colony Management", 
         "description": "A simulation game about managing a dwarven colony.", 
         "platforms": ["PC"], 
         "favorite": false 
@@ -29,7 +29,7 @@ const items = [
         "id": 2, 
         "title": "RimWorld", 
         "image": "../images/rimworld.jpg", 
-        "category": "Colony Management", 
+        "genre": "Colony Management", 
         "description": "A colony simulation game where you control a group of survivors.", 
         "platforms": ["PC"], 
         "favorite": false 
@@ -38,7 +38,7 @@ const items = [
         "id": 3, 
         "title": "Slay the Spire 2", 
         "image": "../images/slay-spi2.jpg", 
-        "category": "Roguelike", 
+        "genre": "Roguelike", 
         "description": "A deck-building roguelike game.", 
         "platforms": ["PC"], 
         "favorite": false 
@@ -47,7 +47,7 @@ const items = [
         "id": 4, 
         "title": "The Legend of Zelda: Breath of the Wild", 
         "image": "../images/Breath.jpg", 
-        "category": "Action-Adventure", 
+        "genre": "Action-Adventure", 
         "description": "An open-world action-adventure game.", 
         "platforms": ["Nintendo"], 
         "favorite": false 
@@ -56,16 +56,16 @@ const items = [
         "id": 5, 
         "title": "The Witcher 3", 
         "image": "../images/Witcher3.jpg", 
-        "category": "RPG", 
+        "genre": "RPG", 
         "description": "A role-playing game set in a fantasy world.", 
-        "platforms": ["PC", "PlayStation", "Xbox"], 
+        "platforms": ["PC", "PlayStation", "Xbox", "Nintendo"], 
         "favorite": false 
     },
     {   
         "id": 6,
         "title":"Stardew Valley",
         "image":"../images/stardew.jpg",
-        "category":"Farming",
+        "genre":"Farming",
         "description":"A farming simulation game.",
        "platforms":["PC","PlayStation","Xbox","Nintendo"],
        "favorite": false

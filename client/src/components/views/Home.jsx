@@ -2,7 +2,7 @@
 import ItemList from '../ItemList.jsx';
 import Header from '../Header.jsx';
 
-export default function Home({ selectedGenre, searchTerm, selectedPlatform, favoriteIds, setSelectedGenre, setSearchTerm, setSelectedPlatform, setFavoriteIds, gameItems }) {
+export default function Home({ selectedGenre, searchTerm, selectedPlatform, favoriteIds, setSelectedGenre, setSearchTerm, setSelectedPlatform, setFavoriteIds, gameItems, genres }) {
 
   function handleGenreChange(event) {
     const genre = event.target.value;
@@ -43,7 +43,7 @@ export default function Home({ selectedGenre, searchTerm, selectedPlatform, favo
   const filteredItems = gameItems.filter(item => {
     console.log(item);
     const genreMatch = selectedGenre === 'All' ? true : item.genre === selectedGenre;
-    const platformMatch = selectedPlatform === 'All' ? true : item.platform.includes(selectedPlatform);
+    const platformMatch = selectedPlatform === 'All' ? true : item.platforms.includes(selectedPlatform);
     const searchMatch = item.title.toLowerCase().includes(searchTerm.toLowerCase());
 
     return genreMatch && platformMatch && searchMatch;
@@ -67,11 +67,9 @@ export default function Home({ selectedGenre, searchTerm, selectedPlatform, favo
             <label htmlFor="genre-select">Filter by Genre:
               <select className="filter-select" id="genre-select" value={selectedGenre} onChange={handleGenreChange}>
                 <option value="All">All</option>
-                <option value="Action-Adventure">Action-Adventure</option>
-                <option value="Farming">Farming</option>
-                <option value="RPG">RPG</option>
-                <option value="Colony Management">Colony Management</option>
-                <option value="Roguelike">Roguelike</option>
+                {genres.map((genre, index) => (
+                  <option key={index} value={genre}>{genre}</option>
+                ))}
               </select>
             </label>
 

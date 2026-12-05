@@ -40,6 +40,7 @@ const [error, setError] = useState(null);
       fetchItems();
     }, []);
 
+    const genres = Array.from(new Set(gameItems.map(item => item.genre)));
 
 
 
@@ -56,7 +57,7 @@ const [error, setError] = useState(null);
   return (
     <BrowserRouter>
       <Routes>
-        <Route index element={<Home selectedGenre={selectedGenre} searchTerm={searchTerm} selectedPlatform={selectedPlatform} favoriteIds={favoriteIds} setSelectedGenre={setSelectedGenre} setSearchTerm={setSearchTerm} setSelectedPlatform={setSelectedPlatform} setFavoriteIds={setFavoriteIds} gameItems={gameItems} />} />
+        <Route index element={<Home selectedGenre={selectedGenre} searchTerm={searchTerm} selectedPlatform={selectedPlatform} favoriteIds={favoriteIds} setSelectedGenre={setSelectedGenre} setSearchTerm={setSearchTerm} setSelectedPlatform={setSelectedPlatform} setFavoriteIds={setFavoriteIds} gameItems={gameItems} genres={genres} />} />
         <Route path="/about" element={<About gameItems={gameItems} />} />
         <Route path="/add" element={<AddItem gameItems={gameItems} setGameItems={setGameItems} />} />
       </Routes>

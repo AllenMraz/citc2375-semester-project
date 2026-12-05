@@ -1,8 +1,8 @@
 export default function ItemCard({item, isFavorite, onToggleFavorite}){
             
             return(<div className="game-card">
-                <h3>{item.name}</h3>
-                <img src={`images/${item.image}`} alt={item.name} className="game-image" />
+                <h3>{item.title}</h3>
+                <img src={`${item.image}`} alt={item.title} className="game-image" />
                 <p><strong>Genre:</strong> {item.genre}</p>
                 <p><strong>Description:</strong> {item.description}</p>
                 <p><strong>Platform:</strong> {item.platforms.join(", ")}</p>
