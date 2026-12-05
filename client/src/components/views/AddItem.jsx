@@ -24,8 +24,9 @@ export default function AddItem({ gameItems, setGameItems }) {
         }
 
         try {
+        const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, "");
 
-        const response = await fetch('http://localhost:3000/api/items', {
+        const response = await fetch(`${API_URL}/api/items`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
