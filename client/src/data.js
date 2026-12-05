@@ -34,7 +34,7 @@ function getGamesByPlatform(platform, items) {
 export function getCountByPlatform(platform, items) {
     let count = 0;
     for (let i = 0; i < items.length; i++) {
-        if (items[i].platform.includes(platform)) {
+        if (items[i].platforms.includes(platform)) {
             count++;
         }
     }
